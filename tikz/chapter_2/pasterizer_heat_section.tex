@@ -1,0 +1,61 @@
+\documentclass[tikz,border=5pt]{standalone}
+
+% reuse main preamble if available, otherwise use built-in defaults
+\IfFileExists{preamble.tex}{\input{preamble}}{%
+  \usepackage{etoolbox,ifxetex,ifluatex}
+  \ifboolexpr{bool{xetex} or bool{luatex}}{%
+    \usepackage{fontspec}
+    \PassOptionsToPackage{no-math}{fontspec}
+    \usepackage{polyglossia}
+    \defaultfontfeatures{Ligatures=TeX,Mapping=tex-text}
+    \setmainlanguage[babelshorthands = true]{russian}
+    \setotherlanguage{english}
+    \setmainfont{Times New Roman}
+    \setmonofont{Courier New}
+    \setsansfont{Arial}
+    \newfontfamily\cyrillicfont[Script=Cyrillic]{Times New Roman}
+    \newfontfamily\cyrillicfontsf[Script=Cyrillic]{Arial}
+    \newfontfamily\cyrillicfonttt[Script=Cyrillic]{Courier New}
+    \newfontfamily\englishfont{Times New Roman}
+    \newfontfamily\englishfontsf{Arial}
+    \newfontfamily\englishfonttt{Courier New}
+    \renewcommand{\UrlFont}{\small\rmfamily\tt}
+  }{%
+    \usepackage[T1,T2A]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage[english, russian]{babel}
+    \usepackage{csquotes}
+    \IfFileExists{pscyr.sty}{\usepackage{pscyr}}{}
+  }
+}
+
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\begin{document}
+
+\begin{tikzpicture}[font=\footnotesize, >=Stealth,
+    block/.style={draw, rectangle, minimum height=1.6cm, minimum width=2.6cm, inner sep=6pt}]
+
+  % Object block
+  \node[block] (obj) at (3.0,1.0) {};
+
+  % Left inputs
+  \draw[->] (0.2,1.5) -- (1.7,1.5);
+  \node[left=2pt] at (0.2,1.5) {$G_{\hbox{п}}$};
+  \draw[->] (0.2,0.5) -- (1.7,0.5);
+  \node[left=2pt] at (0.2,0.5) {$G_{\hbox{м}}$};
+
+  % Top inputs
+  \draw[->] (1.8,2.8) -- (1.8,1.8);
+  \node[above=1pt] at (1.8,2.8) {$t_0$};
+  \draw[->] (3.0,2.8) -- (3.0,1.8);
+  \node[above=1pt] at (3.0,2.8) {$p_{\hbox{п}}$};
+  \draw[->] (4.2,2.8) -- (4.2,1.8);
+  \node[above=1pt] at (4.2,2.8) {$K$};
+
+  % Output
+  \draw[->] (obj.east) -- (5.6,1.0);
+  \node[right=2pt] at (5.6,1.0) {$t_{\hbox{мн}}$};
+
+\end{tikzpicture}
+\end{document}
