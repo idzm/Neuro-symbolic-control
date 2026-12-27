@@ -111,10 +111,12 @@ Style2*=$\bullet$ ,Style3*=$\circ$ ,Style4*=\tiny$\blacksquare$ )
 
 \usepackage{siunitx} % For Celsium sign only
 
-\usepackage[mode=buildnew]{standalone} % Load standalone with incremental
-                                       % build (shell-escape required).
+\usepackage[subpreambles=true,mode=buildnew]{standalone} % Load standalone with incremental
+                                       % build (shell-escape required) and share preamble
                                        % Note: pdflatex must be run with
                                        % -shell-escape for this to work.
+% make sure standalone diagrams see the same font setup
+\input{preamble}
 
 \begin{document}
 

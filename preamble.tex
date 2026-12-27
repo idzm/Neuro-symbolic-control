@@ -1,0 +1,36 @@
+% shared engine/font configuration for main document and standalone figures
+% put what used to be the \ifboolexpr... block here
+\usepackage{etoolbox,ifxetex,ifluatex}
+
+%%% Проверка используемого TeX-движка %%%
+\ifboolexpr{bool{xetex} or bool{luatex}}{%
+  \usepackage{fontspec}
+  \PassOptionsToPackage{no-math}{fontspec}     % https://tex.stackexchange.com/a/26295/104425
+  \usepackage{polyglossia}%[2014/05/21]        % Поддержка многоязычности
+
+  % fonts and languages
+  \defaultfontfeatures{Ligatures=TeX,Mapping=tex-text}
+
+  \setmainlanguage[babelshorthands = true]{russian}
+  \setotherlanguage{english}
+
+  \setmainfont{Times New Roman}
+  \setmonofont{Courier New}
+  \setsansfont{Arial}
+
+  \newfontfamily\cyrillicfont[Script=Cyrillic]{Times New Roman}
+  \newfontfamily\cyrillicfontsf[Script=Cyrillic]{Arial}
+  \newfontfamily\cyrillicfonttt[Script=Cyrillic]{Courier New}
+
+  \newfontfamily\englishfont{Times New Roman}
+  \newfontfamily\englishfontsf{Arial}
+  \newfontfamily\englishfonttt{Courier New}
+
+  \renewcommand{\UrlFont}{\small\rmfamily\tt}
+}{%
+  \usepackage[T1,T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[english, russian]{babel}
+  \usepackage{csquotes}
+  \IfFileExists{pscyr.sty}{\usepackage{pscyr}}{}  % Подключение pscyr
+}
