@@ -1,0 +1,82 @@
+\documentclass[tikz,border=5pt]{standalone}
+
+% reuse main preamble if available, otherwise use built-in defaults
+\IfFileExists{preamble.tex}{\input{preamble}}{%
+  \usepackage{etoolbox,ifxetex,ifluatex}
+  \ifboolexpr{bool{xetex} or bool{luatex}}{%
+    \usepackage{fontspec}
+    \PassOptionsToPackage{no-math}{fontspec}
+    \usepackage{polyglossia}
+    \defaultfontfeatures{Ligatures=TeX,Mapping=tex-text}
+    \setmainlanguage[babelshorthands = true]{russian}
+    \setotherlanguage{english}
+    \setmainfont{Times New Roman}
+    \setmonofont{Courier New}
+    \setsansfont{Arial}
+    \newfontfamily\cyrillicfont[Script=Cyrillic]{Times New Roman}
+    \newfontfamily\cyrillicfontsf[Script=Cyrillic]{Arial}
+    \newfontfamily\cyrillicfonttt[Script=Cyrillic]{Courier New}
+    \newfontfamily\englishfont{Times New Roman}
+    \newfontfamily\englishfontsf{Arial}
+    \newfontfamily\englishfonttt{Courier New}
+    \renewcommand{\UrlFont}{\small\rmfamily\tt}
+  }{%
+    \usepackage[T1,T2A]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage[english, russian]{babel}
+    \usepackage{csquotes}
+    \IfFileExists{pscyr.sty}{\usepackage{pscyr}}{}
+  }
+}
+
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\begin{document}
+
+\begin{tikzpicture}[font=\footnotesize, >=Stealth,
+    block/.style={draw, rectangle, inner sep=8pt},
+    junction/.style={circle, draw, thick, fill=white, minimum size=0.36cm, inner sep=0pt}]
+
+  % Blocks
+  \node[block] (pid) at (3.4,0)  {ПИД};
+  \node[block] (obj) at (6.5,0)  {Объект\\ управления};
+  \node[block] (ns)  at (3.8,-1.5) {НС};
+
+  % Input r -> summing junction
+  \draw[->] (0,0) -- (1.42,0);
+  \node[align=center, above=2pt] at (0.7,0) {Сигнал\\ задания};
+  \node[below=1pt] at (0.7,0) {$r$};
+  \node[left=1pt] at (1.3,0.12) {+};
+  \node[junction] (c) at (1.6,0) {};
+
+  % Top feedback rail: y -> junction (-)
+  \draw (7.8,0) -- (7.8,1.6) -- (1.6,1.6) -- (1.6,0.18);
+  \node[left=1pt] at (1.45,0.45) {$-$};
+
+  % Error e -> PID
+  \draw[->] (1.78,0) -- (pid.west);
+  \node[above=2pt] at (2.4,0) {Ошибка};
+  \node[below=1pt] at (2.4,0) {\textbf{$e$}};
+
+  % PID output arrow (top)
+  \draw[->] (pid.north) -- ++(0.5,0.6);
+
+  % PID -> object, with u tap
+  \draw[->] (pid.east) -- (obj.west);
+  \node[above=2pt] at (4.9,0) {Вход};
+  \node[below=1pt] at (4.9,0) {\textbf{$u$}};
+
+  % Object output y
+  \draw[->] (obj.east) -- (8.3,0);
+  \node[above=2pt] at (7.8,0) {Выход};
+  \node[below=2pt] at (8.5,0) {$y$};
+
+  % u tap down into NS (right side)
+  \draw[->] (5.2,0) -- (5.2,-1.4) -- (ns.east);
+  % y rail down into NS (bottom)
+  \draw[->] (7.8,0) -- (7.8,-2.05) -- (3.8,-2.05) -- (3.8,-1.95);
+  % r rail down into NS (left side)
+  \draw[->] (0.8,0) -- (0.8,-1.5) -- (ns.west);
+
+\end{tikzpicture}
+\end{document}
