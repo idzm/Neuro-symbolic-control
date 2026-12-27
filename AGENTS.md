@@ -13,7 +13,7 @@ AI-assisted: Zed agent (model: <model-name>, local)
 ```
 
 - `<model-name>` is the model reported by the agent at commit time, verbatim
-  (e.g. `qwen3.8-flash-next-unsloth-ud-iq4_xs`). Do not invent or normalize it.
+  (e.g. `qwen4-35b-a3b-balanced`). Do not invent or normalize it.
 - The model runs locally; the trailer documents this. If the setup moves to a
   hosted model, replace `local` accordingly.
 - Human-only commits need no trailers.
