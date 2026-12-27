@@ -1,0 +1,91 @@
+\documentclass[tikz,border=5pt]{standalone}
+
+% reuse main preamble if available, otherwise use built-in defaults
+\IfFileExists{preamble.tex}{\input{preamble}}{%
+  \usepackage{etoolbox,ifxetex,ifluatex}
+  \ifboolexpr{bool{xetex} or bool{luatex}}{%
+    \usepackage{fontspec}
+    \PassOptionsToPackage{no-math}{fontspec}
+    \usepackage{polyglossia}
+    \defaultfontfeatures{Ligatures=TeX,Mapping=tex-text}
+    \setmainlanguage[babelshorthands = true]{russian}
+    \setotherlanguage{english}
+    \setmainfont{Times New Roman}
+    \setmonofont{Courier New}
+    \setsansfont{Arial}
+    \newfontfamily\cyrillicfont[Script=Cyrillic]{Times New Roman}
+    \newfontfamily\cyrillicfontsf[Script=Cyrillic]{Arial}
+    \newfontfamily\cyrillicfonttt[Script=Cyrillic]{Courier New}
+    \newfontfamily\englishfont{Times New Roman}
+    \newfontfamily\englishfontsf{Arial}
+    \newfontfamily\englishfonttt{Courier New}
+    \renewcommand{\UrlFont}{\small\rmfamily\tt}
+  }{%
+    \usepackage[T1,T2A]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage[english, russian]{babel}
+    \usepackage{csquotes}
+    \IfFileExists{pscyr.sty}{\usepackage{pscyr}}{}
+  }
+}
+
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\begin{document}
+
+\begin{tikzpicture}[font=\footnotesize, >=Stealth, every node/.style={inner sep=1pt}]
+
+  % ---- Panel 1: threshold function ----
+  \begin{scope}
+    \draw[->] (-2.2,0) -- (2.2,0) node[right=2pt] {X};
+    \draw[->] (0,-0.4) -- (0,1.6) node[above=1pt] {Y};
+    \draw[dashed] (-2.2,1) -- (0.6,1);
+    \draw[thick] (-2.2,0) -- (0.6,0) -- (0.6,1) -- (2.2,1);
+    \draw (0.6,-0.07) -- (0.6,0.07);
+    \node[below left] at (0,0) {0};
+    \node[below] at (0.6,-0.05) {T};
+    \node[left=2pt] at (0,1) {1};
+    \node at (0,-1.5) {Пороговая функция};
+  \end{scope}
+
+  % ---- Panel 2: linear threshold (hysteresis) ----
+  \begin{scope}[xshift=5.4cm]
+    \draw[->] (-2.2,0) -- (2.2,0) node[right=2pt] {X};
+    \draw[->] (0,-0.4) -- (0,1.6) node[above=1pt] {Y};
+    \draw[dashed] (-2.2,1) -- (0.9,1);
+    \draw[thick] (-2.2,0) -- (0,0) -- (0.9,1) -- (2.2,1);
+    \draw (0.9,-0.07) -- (0.9,0.07);
+    \node[below left] at (0,0) {0};
+    \node[below] at (0.9,-0.05) {T};
+    \node[left=2pt] at (0,1) {1};
+    \node[align=center] at (0,-1.5) {Линейный порог\\(гистерезис)};
+  \end{scope}
+
+  % ---- Panel 3: hyperbolic tangent ----
+  \begin{scope}[yshift=-4.6cm]
+    \draw[->] (-2.2,0) -- (2.2,0) node[right=2pt] {X};
+    \draw[->] (0,-1.5) -- (0,1.6) node[above=1pt] {Y};
+    \draw[dashed] (-2.2,1) -- (2.2,1);
+    \draw[dashed] (-2.2,-1) -- (2.2,-1);
+    \draw[thick] plot[smooth] coordinates {
+      (-2.2,-1) (-1.6,-0.93) (-1,-0.76) (-0.4,-0.38) (0,0)
+      (0.4,0.38) (1,0.76) (1.6,0.93) (2.2,1)};
+    \node[left=2pt] at (0,1) {1};
+    \node[left=2pt] at (0,-1) {-1};
+    \node[align=center] at (0,-2.1) {Гиперболический\\тангенс};
+  \end{scope}
+
+  % ---- Panel 4: sigmoid ----
+  \begin{scope}[xshift=5.4cm, yshift=-4.6cm]
+    \draw[->] (-2.2,0) -- (2.2,0) node[right=2pt] {X};
+    \draw[->] (0,-1.3) -- (0,1.6) node[above=1pt] {Y};
+    \draw[dashed] (-2.2,1) -- (2.2,1);
+    \draw[thick] plot[smooth] coordinates {
+      (-2.2,-1) (-1,-0.7) (0,0) (1,0.7) (2.2,1)};
+    \node[below left] at (0,0) {0};
+    \node[left=2pt] at (0,1) {1};
+    \node at (0,-2.1) {Сигмоидная};
+  \end{scope}
+
+\end{tikzpicture}
+\end{document}
