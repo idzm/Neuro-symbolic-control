@@ -1,0 +1,114 @@
+\documentclass[tikz,border=5pt]{standalone}
+
+% reuse main preamble if available, otherwise use built-in defaults
+\IfFileExists{preamble.tex}{\input{preamble}}{%
+  \usepackage{etoolbox,ifxetex,ifluatex}
+  \ifboolexpr{bool{xetex} or bool{luatex}}{%
+    \usepackage{fontspec}
+    \PassOptionsToPackage{no-math}{fontspec}
+    \usepackage{polyglossia}
+    \defaultfontfeatures{Ligatures=TeX,Mapping=tex-text}
+    \setmainlanguage[babelshorthands = true]{russian}
+    \setotherlanguage{english}
+    \setmainfont{Times New Roman}
+    \setmonofont{Courier New}
+    \setsansfont{Arial}
+    \newfontfamily\cyrillicfont[Script=Cyrillic]{Times New Roman}
+    \newfontfamily\cyrillicfontsf[Script=Cyrillic]{Arial}
+    \newfontfamily\cyrillicfonttt[Script=Cyrillic]{Courier New}
+    \newfontfamily\englishfont{Times New Roman}
+    \newfontfamily\englishfontsf{Arial}
+    \newfontfamily\englishfonttt{Courier New}
+    \renewcommand{\UrlFont}{\small\rmfamily\tt}
+  }{%
+    \usepackage[T1,T2A]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage[english, russian]{babel}
+    \usepackage{csquotes}
+    \IfFileExists{pscyr.sty}{\usepackage{pscyr}}{}
+  }
+}
+
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\begin{document}
+
+\begin{tikzpicture}[font=\footnotesize, >=Stealth,
+    block/.style={draw, rectangle, minimum width=1.7cm, minimum height=0.7cm, inner sep=4pt},
+    node/.style={circle, draw, thick, fill=white, minimum size=0.45cm, inner sep=0pt},
+    td/.style={draw, rectangle, fill=white, inner sep=2pt}]
+
+  % Source labels
+  \node[align=center] at (0.9,9.0) {Температура\\ пастеризации\\ TE1};
+  \node[align=center] at (0.9,4.5) {Величина открытия\\ клапана VC1};
+
+  % Delay trunk
+  \draw (2.0,9.0) -- (2.0,1.5);
+  \node[td] at (2.0,8.5) {TD};
+  \node[td] at (2.0,7.0) {TD};
+  \node[td] at (2.0,4.5) {TD};
+  \node[td] at (2.0,3.0) {TD};
+
+  % Input lag boxes
+  \node[block] (te1)  at (3.3,9.0) {TE1(t)};
+  \node[block] (te2)  at (3.3,8.0) {TE1(t-1)};
+  \node[block] (te9)  at (3.3,6.0) {TE1(t-9)};
+  \node[block] (vc1)  at (3.3,5.0) {VC1(t)};
+  \node[block] (vc2)  at (3.3,4.0) {VC1(t-1)};
+  \node[block] (vc9)  at (3.3,2.0) {VC1(t-9)};
+  \draw[->] (2.0,9.0) -- (2.45,9.0);
+  \draw[->] (2.0,8.0) -- (2.45,8.0);
+  \draw[->] (2.0,6.0) -- (2.45,6.0);
+  \draw[->] (2.0,5.0) -- (2.45,5.0);
+  \draw[->] (2.0,4.0) -- (2.45,4.0);
+  \draw[->] (2.0,2.0) -- (2.45,2.0);
+
+  % Input nodes
+  \foreach \y/\lab in {9/1, 8/2, 6/10, 5/11, 4/12, 2/20} {
+    \node[node] (in\y) at (5.2,\y) {\lab};
+  }
+  \node at (5.2,7.0) {$\vdots$};
+  \node at (5.2,3.0) {$\vdots$};
+  \draw[->] (te1.east) -- (in9.west);
+  \draw[->] (te2.east) -- (in8.west);
+  \draw[->] (te9.east) -- (in6.west);
+  \draw[->] (vc1.east) -- (in5.west);
+  \draw[->] (vc2.east) -- (in4.west);
+  \draw[->] (vc9.east) -- (in2.west);
+
+  % Hidden layer
+  \node[node] (h85) at (7.2,8.5) {1};
+  \node[node] (h68) at (7.2,6.8) {2};
+  \node[node] (h35) at (7.2,3.5) {10};
+  \node at (7.2,5.2) {$\vdots$};
+
+  % Input-to-hidden mesh
+  \foreach \s in {9,8,6,5,4,2} {
+    \foreach \t in {85,68,35} {
+      \draw[->] (in\s) -- (h\t);
+    }
+  }
+
+  % Output layer
+  \node[node, minimum size=0.6cm] (o1) at (9.0,7.0) {};
+  \node[node, minimum size=0.6cm] (o2) at (9.0,5.0) {};
+  \node[node, minimum size=0.6cm] (o3) at (9.0,3.0) {};
+  \foreach \t in {85,68,35} {
+    \draw[->] (h\t) -- (o1);
+    \draw[->] (h\t) -- (o2);
+    \draw[->] (h\t) -- (o3);
+  }
+
+  % Outputs to PID
+  \draw[->] (o1.east) -- (10.8,7.0);
+  \node[above=2pt] at (10.0,7.0) {K};
+  \draw[->] (o2.east) -- (10.8,5.0);
+  \node[above=2pt] at (10.0,5.0) {$T_{\hbox{I}}$};
+  \draw[->] (o3.east) -- (10.8,3.0);
+  \node[above=2pt] at (10.0,3.0) {$T_{\hbox{D}}$};
+
+  % PID block
+  \node[block, minimum width=1.2cm, minimum height=5.6cm] at (11.4,5.0) {ПИД};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,64 @@
+\documentclass[tikz,border=5pt]{standalone}
+
+% reuse main preamble if available, otherwise use built-in defaults
+\IfFileExists{preamble.tex}{\input{preamble}}{%
+  \usepackage{etoolbox,ifxetex,ifluatex}
+  \ifboolexpr{bool{xetex} or bool{luatex}}{%
+    \usepackage{fontspec}
+    \PassOptionsToPackage{no-math}{fontspec}
+    \usepackage{polyglossia}
+    \defaultfontfeatures{Ligatures=TeX,Mapping=tex-text}
+    \setmainlanguage[babelshorthands = true]{russian}
+    \setotherlanguage{english}
+    \setmainfont{Times New Roman}
+    \setmonofont{Courier New}
+    \setsansfont{Arial}
+    \newfontfamily\cyrillicfont[Script=Cyrillic]{Times New Roman}
+    \newfontfamily\cyrillicfontsf[Script=Cyrillic]{Arial}
+    \newfontfamily\cyrillicfonttt[Script=Cyrillic]{Courier New}
+    \newfontfamily\englishfont{Times New Roman}
+    \newfontfamily\englishfontsf{Arial}
+    \newfontfamily\englishfonttt{Courier New}
+    \renewcommand{\UrlFont}{\small\rmfamily\tt}
+  }{%
+    \usepackage[T1,T2A]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage[english, russian]{babel}
+    \usepackage{csquotes}
+    \IfFileExists{pscyr.sty}{\usepackage{pscyr}}{}
+  }
+}
+
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\begin{document}
+
+\begin{tikzpicture}[font=\footnotesize, >=Stealth,
+    neuron/.style={circle, draw, thick, fill=white, minimum size=0.55cm}]
+
+  % Layer j neuron
+  \node[neuron] (j1) at (0,1.6) {1};
+  \draw[->] (-1.6,1.6) -- (j1);
+
+  % Layer i neurons
+  \node[neuron] (i1) at (3.2,1.6) {1};
+  \node[neuron] (i2) at (3.2,0.4) {2};
+  \node at (3.2,-0.6) {...};
+  \node[neuron] (im) at (3.2,-1.6) {m};
+
+  % Connections from layer j
+  \draw[->] (j1) -- node[above=1pt] {$W_{ij}$} (i1);
+  \draw[->] (j1) -- (i2);
+  \draw[->] (j1) -- (im);
+
+  % Outputs of layer i
+  \draw[->] (i1) -- (4.8,1.6) node[right=2pt] {$y_i$};
+  \draw[->] (i2) -- (4.8,0.4);
+  \draw[->] (im) -- (4.8,-1.6);
+
+  % Layer labels
+  \node[below=5pt] at (j1) {\textit{Слой $j$}};
+  \node[below=5pt] at (im) {\textit{Слой $i$}};
+
+\end{tikzpicture}
+\end{document}

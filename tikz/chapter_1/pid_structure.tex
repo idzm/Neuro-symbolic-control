@@ -1,3 +1,39 @@
+\documentclass[tikz,border=5pt]{standalone}
+
+% reuse main preamble if available, otherwise default
+\IfFileExists{preamble.tex}{\input{preamble}}{%
+  % default engine/font setup
+  \usepackage{etoolbox,ifxetex,ifluatex}
+  \ifboolexpr{bool{xetex} or bool{luatex}}{%
+    \usepackage{fontspec}
+    \PassOptionsToPackage{no-math}{fontspec}
+    \usepackage{polyglossia}
+    \defaultfontfeatures{Ligatures=TeX,Mapping=tex-text}
+    \setmainlanguage[babelshorthands = true]{russian}
+    \setotherlanguage{english}
+    \setmainfont{Times New Roman}
+    \setmonofont{Courier New}
+    \setsansfont{Arial}
+    \newfontfamily\cyrillicfont[Script=Cyrillic]{Times New Roman}
+    \newfontfamily\cyrillicfontsf[Script=Cyrillic]{Arial}
+    \newfontfamily\cyrillicfonttt[Script=Cyrillic]{Courier New}
+    \newfontfamily\englishfont{Times New Roman}
+    \newfontfamily\englishfontsf{Arial}
+    \newfontfamily\englishfonttt{Courier New}
+    \renewcommand{\UrlFont}{\small\rmfamily\tt}
+  }{%
+    \usepackage[T1,T2A]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage[english, russian]{babel}
+    \usepackage{csquotes}
+    \IfFileExists{pscyr.sty}{\usepackage{pscyr}}{}
+  }
+}
+
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\begin{document}
+
 \begin{tikzpicture}[ auto, node distance=1.5cm, >=Latex,
     signal_label/.style={fill=white, inner sep=1.5pt, font=\small},
     block/.style={draw, fill=white, rectangle, align=center,
@@ -60,3 +96,5 @@
     pos=0.98,font=\footnotesize] {$-$} (sum1);
 
 \end{tikzpicture}
+
+\end{document}

@@ -1,0 +1,105 @@
+\documentclass[tikz,border=5pt]{standalone}
+
+% reuse main preamble if available, otherwise use built-in defaults
+\IfFileExists{preamble.tex}{\input{preamble}}{%
+  \usepackage{etoolbox,ifxetex,ifluatex}
+  \ifboolexpr{bool{xetex} or bool{luatex}}{%
+    \usepackage{fontspec}
+    \PassOptionsToPackage{no-math}{fontspec}
+    \usepackage{polyglossia}
+    \defaultfontfeatures{Ligatures=TeX,Mapping=tex-text}
+    \setmainlanguage[babelshorthands = true]{russian}
+    \setotherlanguage{english}
+    \setmainfont{Times New Roman}
+    \setmonofont{Courier New}
+    \setsansfont{Arial}
+    \newfontfamily\cyrillicfont[Script=Cyrillic]{Times New Roman}
+    \newfontfamily\cyrillicfontsf[Script=Cyrillic]{Arial}
+    \newfontfamily\cyrillicfonttt[Script=Cyrillic]{Courier New}
+    \newfontfamily\englishfont{Times New Roman}
+    \newfontfamily\englishfontsf{Arial}
+    \newfontfamily\englishfonttt{Courier New}
+    \renewcommand{\UrlFont}{\small\rmfamily\tt}
+  }{%
+    \usepackage[T1,T2A]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage[english, russian]{babel}
+    \usepackage{csquotes}
+    \IfFileExists{pscyr.sty}{\usepackage{pscyr}}{}
+  }
+}
+
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\begin{document}
+
+\begin{tikzpicture}[font=\footnotesize, >=Stealth,
+    block/.style={draw, rectangle, inner sep=6pt},
+    td/.style={draw, rectangle, fill=white, inner sep=3pt, minimum size=0.5cm},
+    junction/.style={circle, draw, thick, fill=white, minimum size=0.36cm, inner sep=0pt}]
+
+  % Blocks
+  \node[block] (ns)  at (3.8,2.4) {НС};
+  \node[block] (pid) at (3.8,0.9) {ПИД};
+  \node[block] (pou) at (6.5,0.9) {ПОУ};
+
+  % Summing junction
+  \node[junction] (j1) at (2.6,4.4) {};
+  \node[left=1pt] at (2.3,4.55) {+};
+  \node[left=1pt] at (2.95,4.55) {$-$};
+
+  % Setpoint input r(t+1)
+  \draw[->] (0,0.4) -- (1.2,0.4);
+  \node[align=center, below=1pt] at (0.6,0.4) {$r(t+1)$};
+  \node[align=center] at (0.6,1.1) {Сигнал\\ задания};
+  \draw (1.2,0.4) -- (1.2,4.4) -- (2.42,4.4);
+
+  % Error line e(t+1) from junction down
+  \draw (2.6,4.22) -- (2.6,0.9);
+  \node[left=2pt] at (2.6,3.9) {$e(t+1)$};
+
+  % Top TD -> NS (branch off error line)
+  \draw (2.6,3.4) -- (3.3,3.4);
+  \node[td] at (3.55,3.4) {TD};
+  \draw[->] (3.8,3.4) -- (3.8,3.1);
+  \draw (3.8,3.4) -- (ns.north);
+
+  % Left TD on error line -> NS west
+  \draw (2.6,2.9) -- (2.75,2.9);
+  \node[td] at (3.0,2.9) {TD};
+  \draw[->] (3.25,2.9) -- (3.4,2.9);
+
+  % Right TD -> NS east (fed from u line)
+  \draw[->] (4.35,2.9) -- (4.2,2.9);
+  \node[td] at (4.6,2.9) {TD};
+  \draw (5.2,0.9) -- (5.2,2.9) -- (4.85,2.9);
+
+  % NS outputs K, T_I, T_D -> PID
+  \draw[->] (3.4,2.05) -- (3.4,1.25);
+  \draw[->] (3.8,2.05) -- (3.8,1.25);
+  \draw[->] (4.2,2.05) -- (4.2,1.25);
+  \node[left=3pt] at (3.4,1.65) {$K$};
+  \node[left=3pt] at (3.8,1.65) {$T_{\hbox{I}}$};
+  \node[left=3pt] at (4.2,1.65) {$T_{\hbox{D}}$};
+  % stray arrow out of NS
+  \draw[->] (4.3,2.2) -- (4.6,2.0);
+
+  % Error line through bottom TD into PID
+  \node[td] at (2.6,1.7) {TD};
+  \draw[->] (2.6,0.9) -- (3.45,0.9);
+
+  % PID -> POu with u(t)
+  \draw[->] (4.15,0.9) -- (6.0,0.9);
+  \node[above=1pt] at (5.0,0.9) {Вход};
+  \node[below=1pt] at (5.0,0.9) {$u(t)$};
+
+  % POu output y(t+1)
+  \draw[->] (7.0,0.9) -- (8.8,0.9);
+  \node[above=1pt] at (8.0,0.9) {Выход};
+  \node[below=1pt] at (8.0,0.9) {$y(t+1)$};
+
+  % Output feedback rail to junction (-)
+  \draw (8.8,0.9) -- (8.8,4.4) -- (2.78,4.4);
+
+\end{tikzpicture}
+\end{document}

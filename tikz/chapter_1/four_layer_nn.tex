@@ -1,0 +1,83 @@
+\documentclass[tikz,border=5pt]{standalone}
+
+% reuse main preamble if available, otherwise use built-in defaults
+\IfFileExists{preamble.tex}{\input{preamble}}{%
+  \usepackage{etoolbox,ifxetex,ifluatex}
+  \ifboolexpr{bool{xetex} or bool{luatex}}{%
+    \usepackage{fontspec}
+    \PassOptionsToPackage{no-math}{fontspec}
+    \usepackage{polyglossia}
+    \defaultfontfeatures{Ligatures=TeX,Mapping=tex-text}
+    \setmainlanguage[babelshorthands = true]{russian}
+    \setotherlanguage{english}
+    \setmainfont{Times New Roman}
+    \setmonofont{Courier New}
+    \setsansfont{Arial}
+    \newfontfamily\cyrillicfont[Script=Cyrillic]{Times New Roman}
+    \newfontfamily\cyrillicfontsf[Script=Cyrillic]{Arial}
+    \newfontfamily\cyrillicfonttt[Script=Cyrillic]{Courier New}
+    \newfontfamily\englishfont{Times New Roman}
+    \newfontfamily\englishfontsf{Arial}
+    \newfontfamily\englishfonttt{Courier New}
+    \renewcommand{\UrlFont}{\small\rmfamily\tt}
+  }{%
+    \usepackage[T1,T2A]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage[english, russian]{babel}
+    \usepackage{csquotes}
+    \IfFileExists{pscyr.sty}{\usepackage{pscyr}}{}
+  }
+}
+
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\begin{document}
+
+\begin{tikzpicture}[font=\footnotesize, >=Stealth,
+    neuron/.style={circle, draw, thick, fill=white, minimum size=0.5cm}]
+
+  % Columns: 0 = inputs x, 1 = l, 2 = k, 3 = i, 4 = j
+  \foreach \c in {0,...,4} {
+    \foreach \y in {2,1,0} {
+      \node[neuron] (n\c\y) at (\c*1.9,\y) {};
+    }
+    \node at (\c*1.9,0.5) {...};
+  }
+
+  % Input labels with arrows
+  \node[left=1pt] at (-0.4,2) {$x_1$};
+  \node[left=1pt] at (-0.4,1) {$x_2$};
+  \node[left=1pt] at (-0.4,0) {$x_n$};
+  \draw[->] (-0.35,2) -- (n02);
+  \draw[->] (-0.35,1) -- (n01);
+  \draw[->] (-0.35,0) -- (n00);
+
+  % Bottom layer labels
+  \node[below=2pt] at (n10) {\mathit{l}};
+  \node[below=2pt] at (n20) {\mathit{k}};
+  \node[below=2pt] at (n30) {\mathit{i}};
+  \node[below=2pt] at (n40) {\mathit{j}};
+
+  % Top activation arrows with labels
+  \foreach \c/\lab in {1/$y_l$, 2/$y_k$, 3/$y_i$} {
+    \draw[->] (n\c2.north) -- ++(0,0.5);
+    \node[above=1pt] at (\c*1.9,2.55) {\lab};
+  }
+
+  % Inter-layer connections (straight top-to-top with weight labels)
+  \draw[->] (n12) -- node[above=1pt] {$W_{lk}$} (n22);
+  \draw[->] (n22) -- node[above=1pt] {$W_{ik}$} (n32);
+  \draw[->] (n32) -- node[above=1pt] {$W_{ij}$} (n42);
+  % Diagonal fan-out connections
+  \foreach \c/\d in {0/1,1/2,2/3,3/4} {
+    \draw[->] (n\c2) -- (n\d1);
+    \draw[->] (n\c1) -- (n\d0);
+  }
+
+  % Output arrows
+  \draw[->] (n42) -- (8.4,2) node[right=2pt] {$y_1$};
+  \draw[->] (n41) -- (8.4,1) node[right=2pt] {$y_2$};
+  \draw[->] (n40) -- (8.4,0) node[right=2pt] {$y_3$};
+
+\end{tikzpicture}
+\end{document}

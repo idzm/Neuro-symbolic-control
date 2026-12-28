@@ -1,0 +1,74 @@
+\documentclass[tikz,border=5pt]{standalone}
+
+% reuse main preamble if available, otherwise use built-in defaults
+\IfFileExists{preamble.tex}{\input{preamble}}{%
+  \usepackage{etoolbox,ifxetex,ifluatex}
+  \ifboolexpr{bool{xetex} or bool{luatex}}{%
+    \usepackage{fontspec}
+    \PassOptionsToPackage{no-math}{fontspec}
+    \usepackage{polyglossia}
+    \defaultfontfeatures{Ligatures=TeX,Mapping=tex-text}
+    \setmainlanguage[babelshorthands = true]{russian}
+    \setotherlanguage{english}
+    \setmainfont{Times New Roman}
+    \setmonofont{Courier New}
+    \setsansfont{Arial}
+    \newfontfamily\cyrillicfont[Script=Cyrillic]{Times New Roman}
+    \newfontfamily\cyrillicfontsf[Script=Cyrillic]{Arial}
+    \newfontfamily\cyrillicfonttt[Script=Cyrillic]{Courier New}
+    \newfontfamily\englishfont{Times New Roman}
+    \newfontfamily\englishfontsf{Arial}
+    \newfontfamily\englishfonttt{Courier New}
+    \renewcommand{\UrlFont}{\small\rmfamily\tt}
+  }{%
+    \usepackage[T1,T2A]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage[english, russian]{babel}
+    \usepackage{csquotes}
+    \IfFileExists{pscyr.sty}{\usepackage{pscyr}}{}
+  }
+}
+
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\begin{document}
+
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+
+  % Header row
+  \node[draw, minimum height=5mm] at (0.0,2.5) {Входы};
+  \node[draw, minimum height=5mm] at (1.5,2.5) {Синапсы};
+  \node[draw, minimum height=5mm, align=center] at (3.4,2.5) {Ячейка\\нейрона};
+  \node[draw, minimum height=5mm] at (5.2,2.5) {Аксон};
+  \node[draw, minimum height=5mm] at (6.7,2.5) {Выход};
+
+  % Input nodes
+  \node[circle, draw, inner sep=0.5pt, minimum size=4.5mm] (x1) at (0.5,1.6) {};
+  \node[left=3pt of x1] {$x_1$};
+  \node[circle, draw, inner sep=0.5pt, minimum size=4.5mm] (x2) at (0.5,1.0) {};
+  \node[left=3pt of x2] {$x_2$};
+  \node[circle, draw, inner sep=0.5pt, minimum size=4.5mm] (x3) at (0.5,0.4) {};
+  \node[left=3pt of x3] {$x_3$};
+  \node at (0.5,-0.2) {$\cdots$};
+  \node[circle, draw, inner sep=0.5pt, minimum size=4.5mm] (xn) at (0.5,-0.8) {};
+  \node[left=3pt of xn] {$x_n$};
+
+  % Neuron cell
+  \node[circle, draw, minimum size=8mm] (S) at (3.8,0.4) {S};
+
+  % Output
+  \node[circle, draw, inner sep=0.5pt, minimum size=4.5mm] (Y) at (6.7,0.4) {};
+  \node[right=3pt of Y] {$Y$};
+
+  % Synaptic connections with weights
+  \draw[->] (x1) -- (S) node[pos=0.45, above, sloped] {$w_1$};
+  \draw[->] (x2) -- (S) node[pos=0.45, above, sloped] {$w_2$};
+  \draw[->] (x3) -- (S) node[pos=0.45, above, sloped] {$w_3$};
+  \draw[->] (xn) -- (S) node[pos=0.45, above, sloped] {$w_n$};
+
+  % Axon
+  \draw[->] (S) -- (Y);
+
+\end{tikzpicture}
+
+\end{document}

@@ -1,0 +1,102 @@
+\documentclass[tikz,border=5pt]{standalone}
+
+% reuse main preamble if available, otherwise use built-in defaults
+\IfFileExists{preamble.tex}{\input{preamble}}{%
+  \usepackage{etoolbox,ifxetex,ifluatex}
+  \ifboolexpr{bool{xetex} or bool{luatex}}{%
+    \usepackage{fontspec}
+    \PassOptionsToPackage{no-math}{fontspec}
+    \usepackage{polyglossia}
+    \defaultfontfeatures{Ligatures=TeX,Mapping=tex-text}
+    \setmainlanguage[babelshorthands = true]{russian}
+    \setotherlanguage{english}
+    \setmainfont{Times New Roman}
+    \setmonofont{Courier New}
+    \setsansfont{Arial}
+    \newfontfamily\cyrillicfont[Script=Cyrillic]{Times New Roman}
+    \newfontfamily\cyrillicfontsf[Script=Cyrillic]{Arial}
+    \newfontfamily\cyrillicfonttt[Script=Cyrillic]{Courier New}
+    \newfontfamily\englishfont{Times New Roman}
+    \newfontfamily\englishfontsf{Arial}
+    \newfontfamily\englishfonttt{Courier New}
+    \renewcommand{\UrlFont}{\small\rmfamily\tt}
+  }{%
+    \usepackage[T1,T2A]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage[english, russian]{babel}
+    \usepackage{csquotes}
+    \IfFileExists{pscyr.sty}{\usepackage{pscyr}}{}
+  }
+}
+
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\begin{document}
+
+\begin{tikzpicture}[font=\footnotesize, >=Stealth,
+    block/.style={draw, rectangle, minimum height=1.0cm, inner sep=8pt},
+    junction/.style={circle, draw, thick, fill=white, minimum size=0.36cm, inner sep=0pt}]
+
+  % Main blocks
+  \node[block] (ctrl) at (2.2,1.2) {Нейроконтроллер};
+  \node[block] (emu)  at (5.6,3.1) {Нейроэмулятор};
+  \node[block] (obj)  at (7.8,1.0) {Объект управления};
+
+  % Summing junctions
+  \node[junction] (j1) at (5.6,4.3) {};
+  \node[junction] (j2) at (9.0,2.6) {};
+
+  % Helper coordinates anchored to block edges
+  \path let \p1=(emu.west), \p2=(ctrl.west), \p3=(ctrl.east), \p4=(obj.west), \p5=(emu.south) in
+    coordinate (emw1) at (\x1,3.35) coordinate (emw2) at (\x1,3.1) coordinate (emw3) at (\x1,2.85)
+    coordinate (ctw1) at (\x2,1.6)  coordinate (ctw2) at (\x2,1.0) coordinate (ctw3) at (\x2,0.75)
+    coordinate (cte1) at (\x3,1.0)  coordinate (obw1) at (\x4,1.0)
+    coordinate (esu)  at (6.2,\y5);
+
+  % Top feedback rail: controller -> J1 (+)
+  \draw (ctrl.north) -- (2.2,4.3) -- (j1.west);
+  \node[left=1pt] at (4.85,4.3) {+};
+  % Right feedback rail: y -> J1 (-)
+  \draw (9.6,1.0) -- (9.6,4.3) -- (j1.east);
+  \node[left=1pt] at (9.45,4.45) {$-$};
+  % J1 output into emulator
+  \draw[->] (j1.south) -- (emu.north);
+
+  % Delayed signals into emulator
+  \node[align=center] at (2.95,3.1) {Задержанные\\ сигналы};
+  \draw[->] (3.6,3.35) -- (emw1);
+  \draw[->] (3.6,3.1)  -- (emw2);
+  \draw[->] (3.6,2.85) -- (emw3);
+
+  % Error signal e: controller -> emulator (diagonal)
+  \draw[->] (3.2,1.5) -- (4.5,3.3);
+  \node[left=2pt] at (3.9,2.3) {$e$};
+
+  % Emulator output -> J2 (-)
+  \draw[->] (emu.east) -- (9.6,3.2) -- (j2.north);
+  \node[left=1pt] at (9.45,3.0) {$-$};
+  % Emulator lower output e^A -> J2 (left)
+  \draw (esu) -- (7.2,2.15) -- (j2.west);
+  \node[above=1pt] at (7.6,2.15) {$e^\Lambda$};
+  % Object output y -> J2 (+)
+  \draw[->] (9.6,1.0) -- (j2.south);
+  \node[left=1pt] at (9.35,2.1) {$+$};
+
+  % Controller inputs
+  \draw[->] (0.2,1.6) -- (ctw1);
+  \node[above=1pt] at (0.7,1.6) {$r$};
+  \node[align=center] at (-0.1,0.85) {Задержанные\\ сигналы};
+  \draw[->] (0.95,1.0) -- (ctw2);
+  \draw[->] (0.95,0.75) -- (ctw3);
+  \draw[->] (0.6,-0.1) -- (1.4,0.65);
+
+  % Controller output u -> object
+  \draw[->] (cte1) -- (obw1);
+  \node[above=1pt] at (5.0,1.0) {$u$};
+
+  % Object output y
+  \draw[->] (obj.east) -- (10.0,1.0);
+  \node[right=2pt] at (10.0,1.0) {$y$};
+
+\end{tikzpicture}
+\end{document}
