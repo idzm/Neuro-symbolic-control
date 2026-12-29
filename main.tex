@@ -88,13 +88,17 @@
 
 %for lists
 \usepackage[ampersand]{easylist}
-\ListProperties(Hide=100, Hang=false, Margin=0mm, Indent1=10.5mm, Indent2=15mm, Style*=-- ,
+\ListProperties(Hide=100, Hang=false, Margin=0mm, Indent1=10.5mm, Indent2=15mm,
+Style*=-- ,
 Style2*=$\bullet$ ,Style3*=$\circ$ ,Style4*=\tiny$\blacksquare$ )
 
 \newenvironment{easylistNum}{
     \begin{easylist}
-        \ListProperties(Hide1=0, Hang=false, Margin=0mm, Indent1=10.5mm, Indent2=15mm, Start1=1, Style*=, FinalMark={)})}
-        {\ListProperties(Hide=100, Hang=false, Margin=0mm, Indent1=10.5mm, Indent2=15mm, Style*=-- , Style2*=$\bullet$ ,Style3*=$\circ$ ,Style4*=\tiny$\blacksquare$ )
+        \ListProperties(Hide1=0, Hang=false, Margin=0mm, Indent1=10.5mm,
+        Indent2=15mm, Start1=1, Style*=, FinalMark={)})}
+        {\ListProperties(Hide=100, Hang=false, Margin=0mm, Indent1=10.5mm,
+        Indent2=15mm, Style*=-- , Style2*=$\bullet$ ,Style3*=$\circ$
+        ,Style4*=\tiny$\blacksquare$ )
     \end{easylist}}
 
 \usepackage{amsmath, amssymb, amsfonts}
