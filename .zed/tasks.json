@@ -1,0 +1,20 @@
+[
+  {
+    "label": "Build PDF",
+    "command": "latexmk -pdf -outdir=out -shell-escape -interaction=nonstopmode main.tex",
+    "save": "all",
+    "reveal": "always",
+    "hide": "never",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false
+  },
+  {
+    "label": "Watch & build PDF",
+    "command": "latexmk -pvc -pdf -outdir=out -shell-escape -interaction=nonstopmode -e '$pdf_previewer = ''C:/Users/Dzimi/AppData/Local/SumatraPDF/SumatraPDF.exe -reuse-instance %O %S''; $pdf_update_method = 0;' main.tex",
+    "save": "all",
+    "reveal": "always",
+    "hide": "never",
+    "use_new_terminal": true,
+    "allow_concurrent_runs": false
+  }
+]
