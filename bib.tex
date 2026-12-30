@@ -3,7 +3,20 @@
 
 \printbibliography[heading=subbibintoc, notkeyword={idzm}, title={Библиографический список}]
 
-\nocite{*}
+% В библиографический список входят только процитированные источники (инструкция
+% ВАК, п. 18). Публикации соискателя перечисляются полностью.
+\nocite{%
+    иванюк2007автоматизация, иванюк2008асутп, иванюк2009применение,
+    иванюк2009применение2, иванюк2009развитие, иванюк2010последовательный,
+    ivaniuk2011pasteurization, ivaniuk2013neuro, иванюк2013нейро,
+    иванюк2014нейро, иванюк2017система, голенков2017онтологическое,
+    golenkov2017ontology, таберко2017проектирование,
+    голенков2017проектирование, golovko2018integration, головко2018интеграция,
+    taberko2018design, golovko2019principles, taberko2019design,
+    golovko2020implementation, taberko2020principles, taberko2020ontological,
+    golovko2020neuro, taberko2020онтологический, lutska2021ontological,
+    taberko2021principles, kroshchanka2021neural, иванюк2021онтологический,
+    иванюк2022компания, taberko2022ontological, taberko2023adaptive}
 
 \DeclareFieldFormat{labelnumberwidth}{#1\adddot\midsentence}
 \newrefcontext[labelprefix={A-}, sorting=ynt]
